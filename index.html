@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestaurantTechBot</title>
+<meta name="description" content="About RestaurantTechBot, a polite crawler that reads public restaurant websites, and how to opt out.">
+<style>
+  :root { --ink: #1d232b; --muted: #5b6672; --line: #e3e7ec; --accent: #1f6f5c; --bg: #fbfcfd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 40px; font-size: 18px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+  code { background: #eef2f5; padding: 1px 6px; border-radius: 4px; }
+  pre { background: #eef2f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .box { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RestaurantTechBot</h1>
+  <p class="lede">A small, polite crawler that reads public restaurant websites to see which
+  ordering, reservation and point-of-sale tools they use.</p>
+
+  <div class="box">
+    <strong>Want us to stop visiting your site, or remove your restaurant?</strong><br>
+    Block us in robots.txt (below) or send us a request
+    <a href="https://github.com/tbirkner/restaurantbot/issues/new?title=Removal%20request">here</a> with your website address. We honor every request, and removals take effect by our next
+    monthly update.
+  </div>
+
+  <h2>What it does</h2>
+  <p>About once a month, RestaurantTechBot visits restaurant websites listed in public business
+  directories and notes the publicly visible tools on them, such as an online ordering
+  provider, a reservations widget, or the website builder. The results help software
+  companies and agencies understand the restaurant technology market.</p>
+
+  <h2>What it collects</h2>
+  <ul>
+    <li>Which third-party tools a site uses (for example "online ordering via Toast").</li>
+    <li>Public business contact details the restaurant shows on its own site: business
+        phone, business email, social media links.</li>
+    <li>Basic website facts, such as whether it uses https.</li>
+  </ul>
+  <p>It does <strong>not</strong> collect personal information about owners, staff or
+  customers, does not read reviews, does not log in, and never fills in or submits forms.</p>
+
+  <h2>How it behaves</h2>
+  <ul>
+    <li>It reads your <code>robots.txt</code> first and follows it.</li>
+    <li>It visits only a handful of pages per site, at most two requests at a time, about once a month.</li>
+    <li>It identifies itself honestly in every request with this user agent:
+      <pre>Mozilla/5.0 (compatible; RestaurantTechBot/1.0; +https://tbirkner.github.io/restaurantbot/)</pre></li>
+    <li>If your site blocks automated visits, it doesn't try to get around the block.</li>
+  </ul>
+
+  <h2>How to block it</h2>
+  <p>Add this to the <code>robots.txt</code> file at the root of your website:</p>
+  <pre>User-agent: RestaurantTechBot
+Disallow: /</pre>
+  <p>To block only some pages, list them instead, for example <code>Disallow: /order</code>.</p>
+
+  <h2>Contact</h2>
+  <p>Questions, corrections or removal requests:
+  <a href="https://github.com/tbirkner/restaurantbot/issues/new">open a request here</a>.</p>
+
+  <footer>Restaurant listings are based on Overture Maps Foundation data
+  (<a href="https://overturemaps.org">overturemaps.org</a>).</footer>
+</main>
+</body>
+</html>
